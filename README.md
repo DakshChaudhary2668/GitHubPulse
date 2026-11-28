@@ -268,6 +268,14 @@ Tests are standalone Swift regression executables, not XCTest. Unsigned builds c
   expiry offline and uses Xcode online when renewal is due. Its schedule, signing
   settings and private source copy live outside the published project.
   [Apple’s Personal Team limits](https://developer.apple.com/help/account/basics/about-your-developer-account)
+- **Automatic renewal reports a build mismatch:** After installing an updated
+  development build, update the renewal job’s private source copy and local
+  signing configuration to match that installed build. The job refuses to
+  replace an app using a different source build number. Check its log and run
+  the registered job once to confirm it exits successfully. A check that skips
+  rebuilding because profiles are still fresh does not verify a future renewal.
+  Renewal through Xcode requires internet access and a valid Apple account
+  session. Keep signing profiles, local configuration and account data private.
 - **Authentication errors:** Check token expiration, permissions, organization policies and rate limits.
 - **Xcode components missing:** Complete Xcode first-launch setup using Apple's supported tooling.
 
