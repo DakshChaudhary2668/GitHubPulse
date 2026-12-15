@@ -161,7 +161,11 @@ native widget’s context menu to change its size.
 
 Click **Speak contributions** below the host preview, or **Stop speaking** to
 interrupt playback. All three sizes have a speaker button that runs a background audio action
-without requesting a settings window. Open the app from its Dock icon for settings. Speech is explicit: no audio during refresh
+without requesting a settings window. GitHub Pulse runs without a Dock icon.
+Double-click the desktop panel, choose **Open GitHub Pulse** from its context
+menu, or open the app from Applications for settings. Closing settings exits
+the settings process while the desktop helper stays running.
+Speech is explicit: no audio during refresh
 or merely showing a widget. It reads the current saved snapshot, for example:
 “190 GitHub contributions. 1-day streak. Synced at 12:45 PM.” Older syncs include
 the date. Widget speech reads the saved snapshot locally; no token, count or text is
@@ -175,7 +179,7 @@ photo beside the username, centers the heatmap between two statistic rows,
 and shows annual contributions, streak, contributions in 14 weeks, and active
 days. Active days count dates with contributions in the displayed 14-week range.
 Widget speaker buttons run background audio without requesting a settings
-window. The New Window command is removed; open settings through the Dock.
+window. The New Window command is removed.
 
 ---
 

@@ -15,6 +15,7 @@ import OSLog
 }
 
 struct PulseApp: App {
+    @NSApplicationDelegateAdaptor(PulseAppDelegate.self) private var delegate
     init() {
         PulseDesktopPanel.shared.startObservingAppearance()
     }
@@ -28,6 +29,11 @@ struct PulseApp: App {
         .commands { CommandGroup(replacing: .newItem) {} }
     }
 }
+
+@MainActor final class PulseAppDelegate: NSObject, NSApplicationDelegate {
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}
+
 struct SettingsView: View {
     @ObservedObject private var desktopPanel = PulseDesktopPanel.shared
     @AppStorage("frostedPanelBackground") private var frostedPanelBackground = true
@@ -250,10 +256,15 @@ struct SettingsView: View {
         if urls.contains(URL(string: "githubpulse://open")!) { openMainApp() }
     }
 
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        openMainApp()
+        return false
+    }
+
     func openMainApp() {
         guard !openingMainApp, let bundleID = Bundle.main.bundleIdentifier else { return }
         if let mainApp = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
-            .first(where: { $0.activationPolicy == .regular && !$0.isTerminated }) {
+            .first(where: { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier && !$0.isTerminated }) {
             mainApp.activate()
             return
         }
