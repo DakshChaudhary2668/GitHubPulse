@@ -358,6 +358,15 @@ private struct DesktopPulseCard: View {
         appearance == "transparent" && !frostedPanelBackground && !reduceTransparency && contrast != .increased
     }
     var body: some View {
+        if #available(macOS 15.0, *) {
+            card.simultaneousGesture(WindowDragGesture())
+                .allowsWindowActivationEvents()
+        } else {
+            card
+        }
+    }
+
+    private var card: some View {
         PulseCard(snapshot: model.snapshot, desktop: true, large: size == "Large", small: size == "Small")
             .frame(width: dimensions.width, height: dimensions.height)
             .shadow(color: isClear ? .black.opacity(0.6) : .clear, radius: 2, y: 1)
